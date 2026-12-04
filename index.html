@@ -90,11 +90,13 @@ table{font-size:15px}
 .stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mut)}
 .stack td:first-child::before{display:none}
 .stack td:first-child{font-size:17px}
-.pr tr{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+.pr tr,.fm tr{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
 .pr td:first-child{width:auto}
-.pr td.p{grid-column:2;grid-row:1}
-.pr td:nth-child(2){grid-column:1/-1;font-size:14px}
-.pr td::before{display:none}
+.pr td.p,.fm td.n{grid-column:2;grid-row:1}
+.fm td.n{font-size:14px;align-self:center}
+.pr td:nth-child(2),.fm td:nth-child(2){grid-column:1/-1;font-size:14px}
+.fm td:nth-child(2){color:var(--mut)}
+.pr td::before,.fm td::before{display:none}
 .pr tr.tot{border-top:2px solid var(--ink);border-bottom:0}
 .pr tr.tot td{border:0;padding-top:3px}
 }
@@ -150,6 +152,7 @@ table{font-size:15px}
         <li>Название и логотип компании</li>
         <li>Чем занимается компания: 3–6 услуг</li>
         <li>Номера телефонов и кнопка WhatsApp</li>
+        <li>Форма заявки на смету — <a href="#form">что в ней</a></li>
         <li>Ссылки на социальные сети</li>
       </ul>
       <ul class="ls">
@@ -160,6 +163,37 @@ table{font-size:15px}
         <li>Домен, SSL, аналитика заявок</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="band sec" id="form">
+  <div class="w">
+    <h2>Форма заявки</h2>
+    <p class="intro">Короткая форма «Pedir presupuesto»: клиенту — минута на заполнение, вам — всё, чтобы перезвонить уже с конкретикой. Кнопка на форму — на каждом экране, сама форма — в блоке контактов.</p>
+    <div class="tw">
+      <table class="stack fm">
+        <thead><tr><th>Поле</th><th>Что внутри</th><th>Заполнять</th></tr></thead>
+        <tbody>
+          <tr><td>Имя</td><td data-l="Что внутри">Как обращаться к клиенту</td><td class="n" data-l="Заполнять">обязательно</td></tr>
+          <tr><td>Телефон</td><td data-l="Что внутри">С кодом страны, по умолчанию +34; на этот же номер можно написать в WhatsApp</td><td class="n" data-l="Заполнять">обязательно</td></tr>
+          <tr><td>Вид работ</td><td data-l="Что внутри">Выбор из ваших услуг: например, строительство дома, реформа, фасад и кровля, другое</td><td class="n" data-l="Заполнять">обязательно</td></tr>
+          <tr><td>Город или район</td><td data-l="Что внутри">Где находится объект</td><td class="n" data-l="Заполнять">по желанию</td></tr>
+          <tr><td>Сроки</td><td data-l="Что внутри">Когда хотят начать: сейчас, в ближайшие 3 месяца, позже</td><td class="n" data-l="Заполнять">по желанию</td></tr>
+          <tr><td>Бюджет</td><td data-l="Что внутри">Примерный диапазон на выбор</td><td class="n" data-l="Заполнять">по желанию</td></tr>
+          <tr><td>Комментарий</td><td data-l="Что внутри">Пара слов о задаче</td><td class="n" data-l="Заполнять">по желанию</td></tr>
+          <tr><td>Согласие</td><td data-l="Что внутри">Галочка «согласен с политикой конфиденциальности» — требование RGPD; заранее не отмечена</td><td class="n" data-l="Заполнять">обязательно</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="th">После отправки</h3>
+    <ul class="ls">
+      <li>Клиент видит благодарность и когда ждать ответа, например «перезвоним в течение рабочего дня»</li>
+      <li>Там же кнопка WhatsApp: в неё удобно сразу прислать фото объекта</li>
+      <li>Заявка приходит вам на почту; по желанию — ещё и в Telegram</li>
+      <li>Заявка считается в аналитике и в Google Ads: видно, откуда пришёл клиент и сколько стоила заявка</li>
+      <li>Защита от спам-ботов — без капчи с картинками, которая отпугивает клиентов</li>
+      <li>Форма на испанском; если заказан второй язык — и на нём</li>
+    </ul>
   </div>
 </section>
 
@@ -176,7 +210,7 @@ table{font-size:15px}
           <tr><td>Фото команды</td><td data-l="Что именно">Руководитель, бригада на объекте</td><td class="n" data-l="Сколько">3–6</td></tr>
           <tr><td>Логотип</td><td data-l="Что именно">В векторе: SVG, AI или PDF</td><td class="n" data-l="Сколько">1 файл</td></tr>
           <tr><td>Тексты</td><td data-l="Что именно">Услуги, города работы, годы на рынке, реальные цифры, пара фраз о каждом проекте. Можно голосовыми — тексты напишу сам</td><td class="n" data-l="Сколько">—</td></tr>
-          <tr><td>Контакты</td><td data-l="Что именно">Телефоны, WhatsApp, e-mail, адрес, ссылки на соцсети</td><td class="n" data-l="Сколько">—</td></tr>
+          <tr><td>Контакты</td><td data-l="Что именно">Телефоны, WhatsApp, e-mail для заявок, адрес, ссылки на соцсети</td><td class="n" data-l="Сколько">—</td></tr>
           <tr><td>Юридические данные</td><td data-l="Что именно">Razón social, CIF, юридический адрес — для страницы Aviso legal</td><td class="n" data-l="Сколько">—</td></tr>
         </tbody>
       </table>
@@ -195,7 +229,7 @@ table{font-size:15px}
       <table class="stack pr">
         <thead><tr><th>Работа</th><th>Что входит</th><th class="p">Цена</th></tr></thead>
         <tbody>
-          <tr><td>Дизайн и разработка</td><td data-l="Что входит">Сайт в стиле DOBERMAN: главный экран с видео, этапы работы, 2–3 проекта, контакты, мобильная версия</td><td class="p" data-l="Цена">€600</td></tr>
+          <tr><td>Дизайн и разработка</td><td data-l="Что входит">Сайт в стиле DOBERMAN: главный экран с видео, этапы работы, 2–3 проекта, форма заявки, контакты, мобильная версия</td><td class="p" data-l="Цена">€600</td></tr>
           <tr><td>Тексты на испанском</td><td data-l="Что входит">Пишу по вашим фактам, согласуем перед запуском</td><td class="p" data-l="Цена">€80</td></tr>
           <tr><td>Второй язык</td><td data-l="Что входит">Английская или русская версия сайта</td><td class="p" data-l="Цена">€70</td></tr>
           <tr><td>Юридические страницы</td><td data-l="Что входит">Aviso legal, политика конфиденциальности, политика cookies и баннер</td><td class="p" data-l="Цена">€60</td></tr>
